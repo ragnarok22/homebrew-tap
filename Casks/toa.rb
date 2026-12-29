@@ -1,6 +1,6 @@
 cask "toa" do
-  version "0.1.1"
-  sha256 "409aa9bf3efcafafa4526aa17eb99271ed5cbce64398cc0e07b97a4ca6821d8b"
+  version "0.1.2"
+  sha256 "21610adcbd540c6f6da6724589fd1870eb8f4e66d6b505d7e5fc477ebf83cc3a"
 
   url "https://github.com/LimbatusDev/toa-player/releases/download/v#{version}/Toa-#{version}-arm64.dmg"
   name "Toa"

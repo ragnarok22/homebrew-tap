@@ -29,7 +29,7 @@ brew install ragnarok22/tap/whereami
 | Cask | Description | Version |
 |------|-------------|---------|
 | [ChimeDock](https://github.com/ragnarok22/ChimeDock) | Menu bar app that plays chime sounds for USB device events | 1.1.0 |
-| [Toa](https://github.com/LimbatusDev/toa-player) | Desktop player for local music and podcasts | 0.1.1 |
+| [Toa](https://github.com/LimbatusDev/toa-player) | Desktop player for local music and podcasts | 0.1.2 |
 
 ```sh
 brew install --cask ragnarok22/tap/chimedock
