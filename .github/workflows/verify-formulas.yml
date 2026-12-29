@@ -1,26 +1,36 @@
 name: Verify Formulas and Casks
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
     paths: ["Formula/**", "Casks/**"]
   pull_request:
     paths: ["Formula/**", "Casks/**"]
 
+permissions:
+  contents: read
+
 jobs:
   audit:
-    runs-on: macos-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Enable Homebrew
+        run: echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
 
       - name: Link tap
         run: |
           TAP_DIR="$(brew --repository)/Library/Taps/${{ github.repository_owner }}/homebrew-tap"
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$GITHUB_WORKSPACE" "$TAP_DIR"
+          brew trust --tap "${{ github.repository_owner }}/tap"
 
-      - name: Audit formulas
-        run: brew audit --tap ${{ github.repository_owner }}/tap
+      - name: Audit formulas and casks
+        run: brew audit --os=all --arch=all --tap ${{ github.repository_owner }}/tap
 
       - name: Style check
         run: brew style ${{ github.repository_owner }}/tap
